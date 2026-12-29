@@ -15,7 +15,10 @@ jobs:
           pip install -r requirements.txt
           playwright install --with-deps chromium
       - name: Run API & UI tests
-        run: pytest test_api.py test_ui.py -v
+        run: |
+          uvicorn main:app --host 127.0.0.1 --port 8000 &
+          sleep 2
+          pytest test_api.py test_ui.py -v
 
   ai_qa_check:
     runs-on: ubuntu-latest
