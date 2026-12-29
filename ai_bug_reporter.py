@@ -1,5 +1,5 @@
 import subprocess
-from gpt4all import GPT4All
+
 import os
 
 model_name = "Llama-3.2-3B-Instruct-Q4_0.gguf"
@@ -17,6 +17,7 @@ def analyze_failure(pytest_log: str)->str:
             "Локальная модель не найдена (среда CI/CD). Формируем базовый отчет из лога..."
         )
         return f"# Автоматический отчет об ошибке (CI/CD)\n\n```text\n{pytest_log}\n```"
+    from gpt4all import GPT4All
     print("Обнаружены упавшие тесты! Подключаем ИИ-аналитика для разбора...")
     model=GPT4All(model_name=model_name, model_path=model_path)
     prompt = f"""Ты — Senior QA Engineer. Проанализируй лог падения автотестов pytest и составь краткий, четкий баг-репорт на русском языке в формате Markdown.
