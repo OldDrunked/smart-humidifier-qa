@@ -1,0 +1,23 @@
+stages:
+  - regression_test
+  - ai_qa_check
+
+image: python:3.11-slim
+
+run_core_tests:
+  stage: regression_test
+  script:
+    - pip install -r requirements.txt
+    - playwright install --with-deps chromium
+    - pytest test_api.py test_ui.py -v
+
+run_ai_qa_pipeline:
+  stage: ai_qa_check
+  script:
+    - pip install -r requirements.txt
+    - python ai_bug_reporter.py
+  artifacts:
+    when: always
+    paths:
+      - bug_report.md
+  allow_failure: true
